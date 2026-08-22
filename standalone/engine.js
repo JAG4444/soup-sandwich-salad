@@ -61,10 +61,30 @@ const ENGINE = (() => {
 
   /* ---- data loading ---- */
 
-  function init() {
-    const bin = atob(VECTOR_DATA);
-    vecBytes = new Int8Array(bin.length);
-    for (let i = 0; i < bin.length; i++) vecBytes[i] = (bin.charCodeAt(i) << 24) >> 24;
+  async function decodeVectors(onPhase) {
+    try {
+      // Native base64 decode; avoids a multi-million-iteration JS loop on phones.
+      const r = await fetch("data:application/octet-stream;base64," + VECTOR_DATA);
+      return new Int8Array(await r.arrayBuffer());
+    } catch (e) {
+      const bin = atob(VECTOR_DATA);
+      const out = new Int8Array(bin.length);
+      const CHUNK = 1 << 20;
+      for (let off = 0; off < bin.length; off += CHUNK) {
+        const end = Math.min(off + CHUNK, bin.length);
+        for (let i = off; i < end; i++) out[i] = (bin.charCodeAt(i) << 24) >> 24;
+        if (onPhase) onPhase("decode", end / bin.length);
+        await new Promise((res) => setTimeout(res));
+      }
+      return out;
+    }
+  }
+
+  async function init(onPhase) {
+    if (onPhase) onPhase("decode", 0.05);
+    vecBytes = await decodeVectors(onPhase);
+    if (onPhase) onPhase("index", 0.85);
+    await new Promise((res) => setTimeout(res));
     words = VOCAB_TEXT.split("\n");
     vocab = new Map();
     for (let i = 0; i < words.length; i++) vocab.set(words[i], i);

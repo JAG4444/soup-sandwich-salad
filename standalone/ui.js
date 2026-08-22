@@ -18,9 +18,16 @@ if ("scrollRestoration" in history) history.scrollRestoration = "manual";
 
 /* ---------- boot ---------- */
 
-function boot() {
+async function boot() {
+  const bar = $("progress-fill");
+  $("progress-track").classList.add("active");
   try {
-    const info = ENGINE.init();
+    const info = await ENGINE.init((phase, p) => {
+      bar.style.width = Math.round(p * 100) + "%";
+      $("loading-detail").textContent =
+        phase === "decode" ? "Decoding the corpus of record…" : "Indexing the record…";
+    });
+    bar.style.width = "100%";
     $("loading-detail").textContent = info.words.toLocaleString() + " terms admitted to the record.";
     $("loading").classList.add("done");
     $("stage").hidden = false;

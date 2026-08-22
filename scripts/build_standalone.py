@@ -54,8 +54,8 @@ def quantize(V):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--base", type=int, default=60000)
-    ap.add_argument("--neighbors", type=int, default=150)
+    ap.add_argument("--base", type=int, default=32000)
+    ap.add_argument("--neighbors", type=int, default=200)
     args = ap.parse_args()
 
     store = load_cached(DEFAULT_MODEL)
@@ -123,6 +123,16 @@ def main():
     OUT.write_text(html, encoding="utf-8")
     mb = OUT.stat().st_size / 1e6
     print(f"wrote {OUT} ({mb:.1f}MB)")
+
+    # Artifact variant: the publish wrapper supplies doctype/head/body, so emit
+    # bare page content with <title> first and fonts + style inline.
+    fonts = "\n".join(re.findall(r'<link rel="preconnect"[^>]*>|<link href="https://fonts[^>]*>', html))
+    style = html[html.index("<style>"):html.index("</style>") + len("</style>")]
+    body = html[html.index('<body data-theme="none">') + len('<body data-theme="none">'):html.index("</body>")]
+    artifact = ("<title>Soup, Sandwich, or Salad?</title>\n" + fonts + "\n" + style + body)
+    art_path = OUT.parent / "artifact.html"
+    art_path.write_text(artifact, encoding="utf-8")
+    print(f"wrote {art_path} ({art_path.stat().st_size / 1e6:.1f}MB)")
 
     # Fidelity check against the Python implementation.
     kept = set(vocab_words)
