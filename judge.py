@@ -214,7 +214,24 @@ class Judge:
             self.anchor_bias = self.anchor_bias.mean(axis=0)
         else:
             self.anchor_bias = np.zeros(len(ANCHORS))
+        # Balance pass: equalize win rates over the input population. "sandwich"
+        # is a common polysemous word that sits closer to arbitrary vocabulary,
+        # so without this it wins ~47% of general words and salad ~22%.
+        if self.matrix.shape[0] >= 60000:
+            sample = self.matrix[0:60000:8]
+        else:
+            sample = self.lexicon_matrix
+        if len(sample):
+            self._balance(sample)
         self.precedent_verdicts = [self._score_only(v) for v in self.lexicon_matrix]
+
+    def _balance(self, sample, iters=400, lr=0.02):
+        target = np.full(len(ANCHORS), 1.0 / len(ANCHORS))
+        sims = sample @ self.anchor_vecs.T
+        for t in range(iters):
+            freq = np.bincount((sims - self.anchor_bias).argmax(axis=1),
+                               minlength=len(ANCHORS)) / len(sample)
+            self.anchor_bias += lr * (1 - t / iters) * (freq - target)
 
     def _vec(self, word):
         return self.matrix[self.vocab[word]]

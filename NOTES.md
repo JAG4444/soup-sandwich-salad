@@ -36,6 +36,12 @@ chips, appendix drawer, OOV and outside-the-domain states.
   words instead get the "distant relative of food" N.B. at -0.25.
 - calibrate.py measurements: anchor bias ~ (0.457, 0.455, 0.433); lexicon
   margin median 0.053; T=0.05 gives median winner share 0.67, 6% above 0.95.
+- Salad starvation: hubness offsets alone left general-vocab win rates at
+  31/22/47 (sandwich is a common polysemous word, so it sits nearer arbitrary
+  inputs). Fixed with a balance pass in Judge init that shifts offsets until
+  win rates over a deterministic 7,500-word general sample are uniform
+  (now 33/33/34 held-out). Post-balance bias ~ (0.455, 0.440, 0.450).
+  Side effect worth knowing: taco is a sandwich but tacos is a salad.
 - Flask static/template caching: restart server after editing frontend files
   (debug/reloader intentionally off; reloader would double-load the model).
 - The in-app browser pane injects Enter keys with empty e.key; real browsers
