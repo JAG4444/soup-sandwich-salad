@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Soup, Sandwich, or Salad?</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🥪</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,900;1,9..144,600;1,9..144,900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body data-theme="none">
+
+<canvas id="confetti" aria-hidden="true"></canvas>
+<div id="bg-emoji" aria-hidden="true"></div>
+
+<div id="loading" role="status">
+  <div class="loading-inner">
+    <div class="loading-gavel">🥼 📐 🥣</div>
+    <h2 class="loading-title">The Institute is deliberating</h2>
+    <p id="loading-line">Formalizing lunch…</p>
+    <div class="progress-track" id="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+    <p class="loading-detail" id="loading-detail"></p>
+  </div>
+</div>
+
+<main id="stage" hidden>
+  <header class="masthead">
+    <p class="eyebrow">The Institute for Culinary Topology · Proceedings</p>
+    <h1 class="title">Soup, Sandwich, <span class="or">or</span> Salad?</h1>
+    <p class="subtitle">Submit any food. Or any word. The classification is mathematically final.</p>
+  </header>
+
+  <form id="judge-form" autocomplete="off">
+    <div class="input-row">
+      <input id="food-input" type="text" maxlength="200" placeholder="cheesecake"
+             aria-label="Term to classify" spellcheck="false">
+      <button id="judge-btn" type="submit">Prove</button>
+    </div>
+    <div id="preview" class="preview" aria-hidden="true">
+      <div class="preview-seg seg-soup"><span>🍜</span><i></i></div>
+      <div class="preview-seg seg-salad"><span>🥗</span><i></i></div>
+      <div class="preview-seg seg-sandwich"><span>🥪</span><i></i></div>
+    </div>
+  </form>
+
+  <section id="verdict" hidden>
+    <div class="banner">
+      <span id="tier-chip" class="tier-chip"></span>
+      <h2 class="headline" id="headline"><span id="headline-text"></span><span class="qed" aria-hidden="true">∎</span></h2>
+      <p id="quip" class="quip"></p>
+      <p id="note" class="note" hidden></p>
+    </div>
+
+    <div class="cards">
+      <article class="card" data-cat="soup">
+        <div class="card-emoji">🍜</div>
+        <h3 class="card-name">Soup</h3>
+        <div class="card-score"><span class="pct">0</span><span class="pct-sign">%</span></div>
+        <div class="bar-track"><div class="bar-fill"></div></div>
+      </article>
+      <article class="card" data-cat="salad">
+        <div class="card-emoji">🥗</div>
+        <h3 class="card-name">Salad</h3>
+        <div class="card-score"><span class="pct">0</span><span class="pct-sign">%</span></div>
+        <div class="bar-track"><div class="bar-fill"></div></div>
+      </article>
+      <article class="card" data-cat="sandwich">
+        <div class="card-emoji">🥪</div>
+        <h3 class="card-name">Sandwich</h3>
+        <div class="card-score"><span class="pct">0</span><span class="pct-sign">%</span></div>
+        <div class="bar-track"><div class="bar-fill"></div></div>
+      </article>
+    </div>
+
+    <div class="precedents">
+      <span class="precedents-label">Supporting results</span>
+      <div id="precedent-chips" class="precedent-chips"></div>
+    </div>
+
+    <div class="actions">
+      <button id="copy-verdict" type="button" class="ghost-btn">Cite this result</button>
+      <button id="copy-link" type="button" class="ghost-btn">Copy link</button>
+    </div>
+
+    <details class="stats">
+      <summary>Appendix A · Full derivation</summary>
+      <div class="stats-body">
+        <table id="stats-table">
+          <thead><tr><th>Category</th><th>Cosine</th><th>Calibrated</th><th>Share</th></tr></thead>
+          <tbody></tbody>
+        </table>
+        <p id="stats-tokens" class="stats-line"></p>
+        <p id="stats-model" class="stats-line"></p>
+      </div>
+    </details>
+  </section>
+
+  <section id="rejection" hidden>
+    <div class="banner rejection-banner">
+      <span class="tier-chip">UNDEFINED TERM</span>
+      <h2 id="rejection-headline" class="headline"></h2>
+      <p id="rejection-quip" class="quip"></p>
+    </div>
+  </section>
+
+  <section id="history" class="history" hidden>
+    <span class="history-label">Prior results</span>
+    <div id="history-chips" class="history-chips"></div>
+  </section>
+
+  <footer class="colophon">
+    <p>Institute for Culinary Topology · classifications by cosine similarity · GloVe (wiki-gigaword-100) · peer-reviewed by three anonymous condiments</p>
+  </footer>
+</main>
+
+<p id="announcer" class="visually-hidden" aria-live="polite"></p>
+
+<script src="/static/app.js"></script>
+</body>
+</html>

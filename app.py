@@ -47,19 +47,19 @@ def judge_word():
     court = get_judge()
     if court is None:
         return jsonify({"error": {"code": "model_not_ready",
-                                  "message": "The court is still convening.",
+                                  "message": "The Institute is still deliberating.",
                                   "status": manager.status}}), 503
     food = request.args.get("food", "")
     if len(food) > 500:
         return jsonify({"error": {"code": "too_long",
-                                  "message": "The court has limited patience."}}), 400
+                                  "message": "Brevity is enforced by the Institute."}}), 400
     t0 = time.perf_counter()
     try:
         result = court.judge(food)
     except ValueError as exc:
         code = str(exc)
-        messages = {"empty_input": "The court requires a word.",
-                    "too_long": "The court has limited patience."}
+        messages = {"empty_input": "The Institute requires a term.",
+                    "too_long": "Brevity is enforced by the Institute."}
         return jsonify({"error": {"code": code,
                                   "message": messages.get(code, code)}}), 400
     if "error" in result:
@@ -80,7 +80,7 @@ def main():
     url = f"http://127.0.0.1:{args.port}"
     if not args.no_browser:
         threading.Timer(0.8, lambda: webbrowser.open(url)).start()
-    print(f"The Culinary Court is convening at {url}")
+    print(f"The Institute for Culinary Topology is deliberating at {url}")
     try:
         app.run(host="127.0.0.1", port=args.port, debug=False, use_reloader=False)
     except OSError as exc:

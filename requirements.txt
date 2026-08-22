@@ -1,0 +1,8 @@
+# Tested versions (already installed on this machine via Anaconda py3.11).
+# gensim is used only for the one-time cache build; runtime is flask + numpy.
+flask==2.2.2
+gensim==4.3.0
+numpy==1.24.3
+scipy==1.10.1
+# Fresh environments: gensim 4.3.0 needs scipy<1.13; on newer scipy use
+# gensim==4.3.3. gensim has no Python 3.13 wheels; use 3.11 or 3.12.

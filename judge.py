@@ -72,77 +72,76 @@ LEXICON = [
 ]
 
 TIER_LABELS = {
-    "decisive": "DECISIVE RULING",
-    "clear": "CLEAR RULING",
-    "split": "SPLIT DECISION",
-    "balanced": "PERFECTLY BALANCED",
-    "jurisdiction": "BEYOND JURISDICTION",
+    "decisive": "PROVEN · BEYOND DISPUTE",
+    "clear": "PROVEN · RIGOROUSLY",
+    "split": "PROVEN · TO FIRST ORDER",
+    "balanced": "DEGENERATE CASE",
+    "jurisdiction": "OUTSIDE THE DOMAIN",
 }
 
 QUIPS = {
     ("soup", "decisive"): [
-        "It flows, it warms, it demands a spoon. Textbook soup.",
-        "The court has rarely seen broth energy this overwhelming.",
-        "Liquid, contained, sincere. The soupest thing we've seen all week.",
-        "Somewhere, a ladle just felt a great disturbance.",
+        "The proof is immediate. Viscosity is conserved; the spoon exists.",
+        "By Lemma 1 (warmth) and Lemma 2 (wetness), we are done.",
+        "Applying the broth axiom, the result follows without loss of generality.",
+        "Every eigenvector points toward the bowl.",
     ],
     ("soup", "clear"): [
-        "The broth energy is undeniable.",
-        "Spoon-forward, bowl-adjacent. The court is satisfied.",
-        "It simmers in the mind long after the argument ends.",
+        "The liquid term dominates at every order of the expansion.",
+        "Convergence to broth is monotone and absolute.",
+        "Even the most conservative estimator reaches for a ladle.",
     ],
     ("soup", "split"): [
-        "A soup, but the court heard compelling sandwich testimony.",
-        "Barely a soup. One crouton either way could have flipped it.",
-        "The dissenting justices are still yelling about lettuce.",
+        "Soup, though the confidence interval brushes against bread.",
+        "The margin is thin, as is the broth. The theorem stands.",
+        "A one-crouton perturbation could not overturn this result.",
     ],
     ("salad", "decisive"): [
-        "A loose confederation of ingredients in a shared space. That is a salad.",
-        "Tossed by fate, dressed by destiny.",
-        "The court notes the total absence of structural commitment. Salad.",
-        "Ingredients coexisting without hierarchy. Peak salad.",
+        "The ingredients form an unordered set. Nothing further is required.",
+        "Tossedness is invariant under permutation. This outcome was inevitable.",
+        "The dressing term is orthogonal and may be safely ignored. Salad.",
     ],
     ("salad", "clear"): [
-        "The mixture argument carried the day.",
-        "Assembled, not constructed. The court rules salad.",
-        "Sufficiently tossed for government work.",
+        "The mixture converges and no hierarchy emerges. Salad.",
+        "Under every reasonable metric, the greens carry the norm.",
+        "Composition without structure. The classification follows.",
     ],
     ("salad", "split"): [
-        "A salad, though two justices demanded croutons for proof.",
-        "Barely a salad. The dressing lobby worked overtime on this one.",
-        "Salad by a nose. The bowl was the deciding witness.",
+        "Salad, at the boundary of the feasible region.",
+        "The proof holds, though two referees requested croutons.",
+        "Marginally salad. The error bars are dressed accordingly.",
     ],
     ("sandwich", "decisive"): [
-        "Something is between something else. Case closed.",
-        "The court finds the structural layering overwhelming and beautiful.",
-        "If you can theoretically hold it, it holds up in court.",
-        "Bread need not be present for bread to be felt. Sandwich.",
+        "Something lies between something else. The proof writes itself.",
+        "The layering operator is closed under this input. Sandwich.",
+        "Boundedness above and below is established. We rest.",
+        "Bread need not exist to be implied. See Axiom 3.",
     ],
     ("sandwich", "clear"): [
-        "The layering testimony proved persuasive.",
-        "Contents, respectfully enclosed. The court rules sandwich.",
-        "It has top-and-bottom energy where it counts.",
+        "The stacking term dominates at every order.",
+        "Enclosure is demonstrated to the referees' satisfaction.",
+        "Structurally supported from above and below. Sandwich.",
     ],
     ("sandwich", "split"): [
-        "A sandwich, but the soup faction filed a furious dissent.",
-        "Barely a sandwich. The structural integrity hearing got heated.",
-        "Sandwich on a technicality. The technicality was vibes.",
+        "Sandwich, though the soup term refuses to vanish.",
+        "The layers hold, if barely. Publish.",
+        "Sandwich, by a margin visible only under magnification.",
     ],
     ("*", "balanced"): [
-        "Perfectly balanced, as all cuisine should be.",
-        "The court is deadlocked. It is all three at once. Godspeed.",
-        "A rare triple entity. Handle it with tongs, a ladle, and respect.",
+        "The three components are linearly indistinguishable. A degenerate, beautiful case.",
+        "Equipoise. The Institute records the result and sits quietly for a moment.",
+        "All three at once. The taxonomy weeps; the mathematics does not.",
     ],
     ("*", "jurisdiction"): [
-        "This matter falls outside the court's culinary jurisdiction.",
-        "The court cannot rule on something it would not put in its mouth.",
-        "Motion denied. This is not dinner, this is a concept.",
-        "The bailiff has been asked to escort this word out of the kitchen.",
+        "The input lies outside the convex hull of cuisine. Classification is refused.",
+        "No food-valued interpretation exists. The Institute declines, formally.",
+        "The subject is not measurable in the culinary sigma-algebra.",
+        "Beyond the domain. The Institute suggests lunch, then another attempt.",
     ],
 }
 
-PARTIAL_NOTE = "Ruling rendered on partial evidence; some words were unknown to the court."
-DISTANT_NOTE = "The court observes this is, at best, a distant relative of food."
+PARTIAL_NOTE = "Derived under incomplete information; unrecognized terms were dropped from the model."
+DISTANT_NOTE = "N.B. The subject sits far from the culinary manifold. The Institute proceeds regardless."
 
 
 def softmax(logits):
@@ -315,13 +314,16 @@ class Judge:
 
         display = normalized.upper()
         if tier == "jurisdiction":
-            headline = "THE COURT DECLINES TO RULE."
+            headline = f"{display} LIES OUTSIDE THE DOMAIN."
         elif tier == "balanced":
-            headline = f"{display} IS ALL THREE."
+            headline = f"{display} IS A PERFECT LINEAR COMBINATION."
         elif tier == "split":
-            headline = f"{display} IS (BARELY) A {winner.upper()}."
+            headline = f"{display} IS, TO FIRST ORDER, A {winner.upper()}."
         else:
             headline = f"{display} IS A {winner.upper()}."
+
+        seed = int(hashlib.sha256(normalized.encode("utf-8")).hexdigest()[:8], 16)
+        theorem = f"{1 + seed % 9}.{1 + (seed // 9) % 9}.{1 + (seed // 81) % 23}"
 
         return {
             "input": raw,
@@ -338,9 +340,10 @@ class Judge:
                 "winner": winner,
                 "tier": tier,
                 "tier_label": TIER_LABELS[tier],
+                "theorem": theorem,
                 "margin_cosine": round(margin12, 6),
                 "headline": headline,
-                "quip": self._quip(winner, tier, normalized),
+                "quip": self._quip(winner, tier, seed),
                 "is_food": tier != "jurisdiction",
                 "partial_evidence": partial,
                 "note": note,
@@ -353,10 +356,9 @@ class Judge:
     def _public_token(t):
         return {"token": t["token"], "used": t["used"], "via": t["via"]}
 
-    def _quip(self, winner, tier, normalized):
+    def _quip(self, winner, tier, seed):
         key = (winner, tier) if (winner, tier) in QUIPS else ("*", tier)
         bank = QUIPS[key]
-        seed = int(hashlib.sha256(normalized.encode("utf-8")).hexdigest()[:8], 16)
         return bank[seed % len(bank)]
 
     def _precedents(self, unit_vec, forms, k=3):

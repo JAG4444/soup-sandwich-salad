@@ -148,19 +148,21 @@ def test_jurisdiction_tier(court):
     r = court.judge("quantum")
     assert r["verdict"]["tier"] == "jurisdiction"
     assert not r["verdict"]["is_food"]
-    assert "DECLINES" in r["verdict"]["headline"]
+    assert "OUTSIDE THE DOMAIN" in r["verdict"]["headline"]
 
 
 def test_balanced_tier(court):
     r = court.judge("chimera")
     assert r["verdict"]["tier"] == "balanced"
-    assert "ALL THREE" in r["verdict"]["headline"]
+    assert "LINEAR COMBINATION" in r["verdict"]["headline"]
 
 
-def test_quip_deterministic(court):
-    q1 = court.judge("broth")["verdict"]["quip"]
-    q2 = court.judge("broth")["verdict"]["quip"]
-    assert q1 == q2
+def test_quip_and_theorem_deterministic(court):
+    r1 = court.judge("broth")["verdict"]
+    r2 = court.judge("broth")["verdict"]
+    assert r1["quip"] == r2["quip"]
+    assert r1["theorem"] == r2["theorem"]
+    assert r1["theorem"].count(".") == 2
 
 
 def test_partial_evidence_caps_tier(court):
