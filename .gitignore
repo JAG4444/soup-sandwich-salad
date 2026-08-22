@@ -5,3 +5,4 @@ model_cache/
 .pytest_cache/
 .DS_Store
 run.log
+dist/
